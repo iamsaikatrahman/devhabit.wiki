@@ -193,5 +193,75 @@ OIDC | Adds authentication to OAuth (with ID token).
 Auth Code Flow | Secure, for backend apps. Requires client secret.
 Auth Code + PKCE | Secure for mobile/web apps. Doesn’t need secret. Adds code verifier step.
 
+<hr>
+Here’s a clean and well-formatted **GitHub Wiki**-ready version of your content, keeping the visual diagrams and making it Markdown-friendly while still looking nice:
+
+---
+
+# 🧑‍🤝‍🧑 Role-based Authorization — RBAC & ABAC
+
+## ✅ **RBAC** (Role-Based Access Control)
+
+Maps permissions to **roles**, then assigns roles to **users**.
+
+**Pros**:
+
+* Simple to manage
+* Scales well
+* Easy to audit
+
+**Cons**:
+
+* Limited flexibility
+* Role explosion in complex systems
+* Can't handle context-based decisions
+
+```
+--------------------------------
+                |-> Permission 1
+ User -> Role ->|-> Permission 2
+                |-> Permission 3
+--------------------------------
+```
+
+---
+
+## **ABAC** (Attribute-Based Access Control)
+
+Uses **attributes** of users, resources, actions, and environment to make **access decisions**.
+
+**Pros**:
+
+* Highly flexible
+* Handles complex scenarios
+* Reduces policy complexity
+
+**Cons**:
+
+* More complex to implement
+* Harder to audit
+* Potential performance overhead
+
+```
+----------------------------------------------------------
+                              |-> User Attributes
+                              |-> Resource Attributes
+User -> Decision Engine ->    |-> Environment Attributes
+                              |-> Action Attributes
+                              |-> Access Control Decision
+----------------------------------------------------------
+```
+
+---
+
+## **RBAC vs ABAC**
+
+* **RBAC**: *"All managers can view financial reports"*
+* **ABAC**: *"Users can view financial reports if they're in the finance department, during business hours, and from company IP addresses"*
+
+---
+
+
 </body>
 </html>
+
